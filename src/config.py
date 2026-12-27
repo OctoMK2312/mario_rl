@@ -9,7 +9,7 @@ LOGS_DIR = BASE_DIR / "logs"
 
 #Configuración de entorno
 ENV_NAME = "SuperMarioBros-1-1-v0"
-MOVENT_TYPE = "SIMPLE"
+MOVEMENT_TYPE = "SIMPLE"
 
 # Procesamiento de imagenes
 FRAME_SKIP = 4              # Repetir cada acción cada 4 frames
