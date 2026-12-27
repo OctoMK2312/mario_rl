@@ -1,1 +1,6 @@
 mario-env/
+__pycache__/
+*.pyc
+models/
+logs/
+.DS_Store
