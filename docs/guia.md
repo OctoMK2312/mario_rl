@@ -191,38 +191,11 @@ Ver una partida es divertido, pero no basta para comparar modelos. Hay dos forma
 - **Determinista:** elige siempre la acción más probable. Como el juego no tiene azar, **repite exactamente la misma partida**. Jugar 20 veces no aporta nada. Es lo que hace `src/evaluate.py`.
 - **Muestreada:** elige según las probabilidades. Cada partida es distinta y se puede calcular una media.
 
-Este código juega 20 partidas muestreadas sin abrir ventana. Guárdalo como `medir.py` en la raíz y ejecútalo con `python medir.py`:
+`src/measure.py` juega 20 partidas muestreadas sin abrir ventana y muestra los niveles completados y el avance medio:
 
-```python
-from shimmy import GymV21CompatibilityV0
-from stable_baselines3 import PPO
-from stable_baselines3.common.vec_env import DummyVecEnv, VecFrameStack
-
-from src import config
-from src.env_wrappers import make_env
-
-MODELO = "mario_ppo_final"
-PARTIDAS = 20
-
-env = DummyVecEnv([lambda: GymV21CompatibilityV0(env=make_env())])
-env = VecFrameStack(env, n_stack=config.FRAME_STACK, channels_order="last")
-model = PPO.load(config.MODELS_DIR / MODELO, env=env, device="cpu")
-
-avances, victorias, maximo = [], 0, 0
-obs = env.reset()
-while len(avances) < PARTIDAS:
-    action, _ = model.predict(obs, deterministic=False)
-    obs, _, dones, infos = env.step(action)
-    maximo = max(maximo, int(infos[0]["x_pos"]))
-    if dones[0]:
-        avances.append(maximo)
-        victorias += bool(infos[0]["flag_get"])
-        maximo = 0
-
-print(f"Niveles completados: {victorias} de {PARTIDAS}")
-print(f"Avance medio: {sum(avances) / PARTIDAS:.0f} (la bandera está hacia la 3160)")
-print(f"Avances: {sorted(avances)}")
-env.close()
+```bash
+python -m src.measure                               # último modelo, 20 partidas
+python -m src.measure mario_ppo_best --episodes 40  # otro modelo, más partidas
 ```
 
 Fíjate en la lista de avances: si muchas partidas acaban en la misma posición, ahí hay un obstáculo que el agente no sabe superar.
@@ -272,7 +245,7 @@ La recompensa **empeoró al final**. Además, `approx_kl` terminó en 0,063 y `c
 
 ## 11. Experimentos para practicar
 
-Cambia **una sola cosa cada vez**, copia antes tus modelos y compara con `medir.py`. Un mismo experimento puede dar resultados distintos al repetirlo, así que no te fíes de diferencias pequeñas.
+Cambia **una sola cosa cada vez**, copia antes tus modelos y compara con `src/measure.py`. Un mismo experimento puede dar resultados distintos al repetirlo, así que no te fíes de diferencias pequeñas.
 
 **Fáciles: solo `src/config.py`**
 

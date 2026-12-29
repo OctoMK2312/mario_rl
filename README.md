@@ -16,6 +16,7 @@ Agente de aprendizaje por refuerzo que aprende a jugar el nivel 1-1 de Super Mar
 | `src/env_wrappers.py` | Preprocesado del juego |
 | `src/train.py` | Entrenamiento, checkpoints y mejor modelo |
 | `src/evaluate.py` | Muestra al agente jugando |
+| `src/measure.py` | Mide cómo juega un modelo en varias partidas |
 
 ## Instalación
 
@@ -45,6 +46,9 @@ python -m src.evaluate
 
 # Ver jugar al mejor modelo
 python -c "from src.evaluate import evaluate; evaluate('mario_ppo_best')"
+
+# Medir un modelo en varias partidas, sin ventana
+python -m src.measure mario_ppo_best --episodes 40
 ```
 
 Los modelos se guardan en `models/`: un checkpoint cada 100.000 pasos, `mario_ppo_best.zip` (mejor recompensa media) y `mario_ppo_final.zip`.
