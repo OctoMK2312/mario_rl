@@ -2,6 +2,8 @@
 
 Agente de aprendizaje por refuerzo que aprende a jugar el nivel 1-1 de Super Mario Bros a partir de los píxeles de la pantalla. Usa PPO con una red convolucional, mediante [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) y [gym-super-mario-bros](https://github.com/Kautenja/gym-super-mario-bros).
 
+**¿Quieres aprender cómo se hace?** La [guía paso a paso](docs/guia.md) explica el proyecto desde cero, sin experiencia previa en aprendizaje por refuerzo.
+
 ## Cómo funciona
 
 1. **Preprocesado:** cada acción se repite 4 frames, y la imagen se pasa a grises y se reduce a 84×84.
@@ -49,12 +51,12 @@ Los modelos se guardan en `models/`: un checkpoint cada 100.000 pasos, `mario_pp
 
 ## Resultados
 
-Entrenamiento de 500.000 pasos (unos 50 minutos), evaluado en 20 partidas con acciones muestreadas de la política:
+Entrenamiento de 500.000 pasos (unos 50 minutos), evaluado en 40 partidas con acciones muestreadas de la política:
 
 | Métrica | Valor |
 |---|---|
-| Niveles completados | 1 de 20 |
-| Avance medio (`x_pos`) | 1.681 de unos 3.160 |
+| Niveles completados | 1 de 40 |
+| Avance medio (`x_pos`) | 1.687 de unos 3.160 |
 | Mejor recompensa media durante el entrenamiento | 1.968 |
 
 Estos resultados se obtuvieron con `BATCH_SIZE = 64`, `N_EPOCHS = 10` y tasa de aprendizaje constante. La configuración actual es más conservadora y todavía no se ha evaluado en un entrenamiento largo.
