@@ -16,21 +16,21 @@ FRAME_SKIP = 4              # Repetir cada acción cada 4 frames
 FRAME_STACK = 4             # Apilar los últimos 4 frames para dar noción de movimiento
 IMG_SIZE = 84               # Redimensionar de 240 * 256 (Reslución nativa) a 84 * 84
 
+# Entornos en paralelo (cada uno corre en su propio proceso)
+N_ENVS = 4
+
 # Hiperparametros de PPO
-LEARNING_RATE = 1E-4
-N_STEPS = 512               # Pasos por actualización
-BATCH_SIZE = 64
-N_EPOCHS = 10
+LEARNING_RATE = 1E-4        # Valor inicial; baja linealmente hasta 0 durante el entrenamiento
+N_STEPS = 512               # Pasos por actualización y por entorno
+BATCH_SIZE = 256
+N_EPOCHS = 4
 GAMMA = 0.99                # Factor de descuento
 GAE_LAMBDA = 0.95
 CLIP_RANGE = 0.2
 ENT_COEF = 0.01             # Fomenta un poco la exploración
 
 # Control del entrenamiento y checkpoints
-TOTAL_TIMESTEPS = 500_000
-CHECKPOINT_FREQ = 50_000    # Guarda un .zip en models/ cada 50K pasos
+TOTAL_TIMESTEPS = 2_000_000
+CHECKPOINT_FREQ = 100_000   # Guarda un .zip en models/ cada 100K pasos
+BEST_MIN_EPISODES = 100     # Episodios necesarios antes de empezar a guardar el mejor modelo
 DEVICE = "mps"              # En Mac M1 usa "mps" si da algún fallo cambialo a "cpu"
-
-# Creaaciópn de carpetas si no llegaran a existir
-MODELS_DIR.mkdir(parents=True, exist_ok=True)
-LOGS_DIR.mkdir(parents=True, exist_ok=True)
