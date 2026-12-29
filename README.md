@@ -1,4 +1,4 @@
-# MarioIA
+# mario_rl
 
 Agente de aprendizaje por refuerzo que aprende a jugar el nivel 1-1 de Super Mario Bros a partir de los píxeles de la pantalla. Usa PPO con una red convolucional, mediante [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) y [gym-super-mario-bros](https://github.com/Kautenja/gym-super-mario-bros).
 
